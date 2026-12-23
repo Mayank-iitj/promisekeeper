@@ -1,0 +1,21 @@
+# Environment & secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local SQLite database & generated runtime logs
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+artifacts/traces.jsonl
+artifacts/eval_report.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

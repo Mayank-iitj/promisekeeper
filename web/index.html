@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promise Keeper — Live Support Promise Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=2" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" aria-label="Workspace navigation and live telemetry">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2.5" y="2.5" width="19" height="19" stroke="#FFFFFF" stroke-width="1.6"/>
+            <path d="M6.5 8.5H17.5" stroke="#FFFFFF" stroke-width="1.4"/>
+            <path d="M7 14.5L10.3 17.5L17 11" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="square"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Promise Keeper</div>
+          <div class="brand-sub">Live Promise Ledger</div>
+        </div>
+      </div>
+
+      <div class="status-stack">
+        <div class="status-line" id="engineBadge" role="status">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Connecting…</span>
+        </div>
+        <div class="status-line" id="workerBadge" role="status">
+          <span class="pulse-dot pulse-dot-brown" aria-hidden="true"></span>
+          <span>24×7 Worker · Starting</span>
+        </div>
+        <div class="status-line" id="streamBadge" role="status">
+          <span class="pulse-dot pulse-dot-hollow" id="streamDot" aria-hidden="true"></span>
+          <span id="streamText">Realtime Stream · Connecting</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Primary views">
+        <button class="nav-item active" data-tab="chats" type="button">
+          <img class="icon-img" src="https://img.icons8.com/ios/50/110d0a/speech-bubble-with-dots.png" alt="" width="18" height="18" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <svg class="icon-fallback" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5z"/></svg>
+          <span>Live Chats</span>
+        </button>
+        <button class="nav-item" data-tab="board" type="button">
+          <img class="icon-img" src="https://img.icons8.com/ios/50/110d0a/task.png" alt="" width="18" height="18" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <svg class="icon-fallback" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+          <span>Promise Board</span>
+          <span class="nav-count" id="navCountTotal">0</span>
+        </button>
+        <button class="nav-item" data-tab="records" type="button">
+          <img class="icon-img" src="https://img.icons8.com/ios/50/110d0a/database.png" alt="" width="18" height="18" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <svg class="icon-fallback" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+          <span>Source Records</span>
+          <span class="nav-count" id="navCountRecords">0</span>
+        </button>
+        <button class="nav-item" data-tab="queue" type="button">
+          <img class="icon-img" src="https://img.icons8.com/ios/50/110d0a/approval.png" alt="" width="18" height="18" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <svg class="icon-fallback" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 12l4 4L19 6"/></svg>
+          <span>Approval Queue</span>
+          <span class="nav-count nav-count-solid" id="navCountQueue">0</span>
+        </button>
+        <button class="nav-item" data-tab="quality" type="button">
+          <img class="icon-img" src="https://img.icons8.com/ios/50/110d0a/combo-chart.png" alt="" width="18" height="18" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';" />
+          <svg class="icon-fallback" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V7M17 16v-8"/></svg>
+          <span>Quality &amp; Traces</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Live IST Clock</div>
+        <div class="clock-readout" id="sidebarClock">—</div>
+        <button class="btn btn-primary btn-block btn-sm" id="btnRunChecker" type="button">Run checker cycle now</button>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-heading">Webhook Endpoints</div>
+        <div class="webhook-mini">
+          <code>POST /api/ingest/chat</code>
+          <code>POST /api/ingest/record</code>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-text btn-block btn-sm" id="btnReset" type="button">Clear database</button>
+      </div>
+    </aside>
+
+    <!-- Main Surface -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 class="page-title" id="pageTitle">Live Chats &amp; Extraction</h1>
+          <p class="page-sub" id="pageSub">Real-time support chats scanned by Gemini with verbatim quote verification.</p>
+        </div>
+        <div class="sim-banner" role="status" aria-live="polite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span id="headerClockText">LIVE IST · Syncing…</span>
+        </div>
+      </header>
+
+      <!-- TAB: LIVE CHATS -->
+      <section class="tab-panel active" id="tab-chats" aria-labelledby="pageTitle">
+        <div class="split-grid">
+          <section class="surface">
+            <div class="surface-head">
+              <h2>Ingest Real Chat</h2>
+              <span class="meta-text">Calls live model immediately</span>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="label" for="customChatId">Chat ID</label>
+                <input id="customChatId" class="input" placeholder="e.g. ticket-4821" />
+              </div>
+              <div>
+                <label class="label" for="customOrderId">Order ID</label>
+                <input id="customOrderId" class="input" placeholder="e.g. ORD-4821" />
+              </div>
+            </div>
+            <div class="form-stack">
+              <div>
+                <label class="label" for="customCustomerText">Customer message</label>
+                <textarea id="customCustomerText" class="textarea" rows="2" placeholder="Paste customer's real message…"></textarea>
+              </div>
+              <div>
+                <label class="label" for="customStaffText">Staff reply</label>
+                <textarea id="customStaffText" class="textarea" rows="3" placeholder="Paste staff's real reply…"></textarea>
+              </div>
+            </div>
+            <div class="btn-row-left">
+              <button class="btn btn-primary" id="btnExtractCustom" type="button">Ingest &amp; find promises</button>
+            </div>
+            <div id="customResult" class="custom-result"></div>
+          </section>
+
+          <section class="surface">
+            <div class="surface-head">
+              <h2>Stored Conversations</h2>
+              <span class="meta-text" id="chatCountMeta">0 chats</span>
+            </div>
+            <div id="chatSelectWrap" class="hidden" style="margin-bottom:12px;">
+              <label for="chatSelect" class="sr-only">Select conversation</label>
+              <div style="display:flex;gap:8px;">
+                <select id="chatSelect" class="select" style="flex:1;max-width:none;"></select>
+                <button class="btn btn-outline btn-sm" id="btnExtractChat" type="button">Re-scan</button>
+              </div>
+            </div>
+            <div id="messageList" class="message-list"></div>
+            <div id="chatPromisesList" class="promise-mini-list" style="margin-top:12px;"></div>
+            <div id="chatRejectedBox"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB: PROMISE BOARD -->
+      <section class="tab-panel" id="tab-board">
+        <div class="ledger-strip" aria-label="Live promise metrics">
+          <div class="ledger-cell">
+            <div class="ledger-label">Total Tracked</div>
+            <div class="ledger-value" id="kpiTotal">0</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Open</div>
+            <div class="ledger-value" id="kpiOpen">0</div>
+          </div>
+          <div class="ledger-cell ledger-cell-brown">
+            <div class="ledger-label">Broken / Unverifiable</div>
+            <div class="ledger-value" id="kpiBroken">0</div>
+          </div>
+          <div class="ledger-cell">
+            <div class="ledger-label">Needs Review</div>
+            <div class="ledger-value" id="kpiReview">0</div>
+          </div>
+          <div class="ledger-cell ledger-cell-ink">
+            <div class="ledger-label">Kept (Verified)</div>
+            <div class="ledger-value" id="kpiKept">0</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="segmented segmented-inline" id="boardFilters" role="group" aria-label="Filter promises by status">
+            <button class="seg-btn active" data-bucket="all" type="button">All</button>
+            <button class="seg-btn" data-bucket="open" type="button">Open</button>
+            <button class="seg-btn" data-bucket="broken" type="button">Broken / Unverifiable</button>
+            <button class="seg-btn" data-bucket="needs_review" type="button">Needs Review</button>
+            <button class="seg-btn" data-bucket="kept" type="button">Kept</button>
+          </div>
+          <span class="meta-text">Missing proof is never marked Kept. Select “Why?” to inspect source records.</span>
+        </div>
+
+        <div id="boardList" class="board-list"></div>
+      </section>
+
+      <!-- TAB: SOURCE RECORDS -->
+      <section class="tab-panel" id="tab-records">
+        <div class="split-grid">
+          <section class="surface">
+            <div class="surface-head">
+              <h2>Push Source Record</h2>
+              <span class="meta-text">Triggers live checker immediately</span>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="label" for="recOrderId">Order ID</label>
+                <input id="recOrderId" class="input" placeholder="e.g. ORD-4821" />
+              </div>
+              <div>
+                <label class="label" for="recType">Record Type</label>
+                <select id="recType" class="select" style="min-width:0;max-width:none;">
+                  <option value="refund">refund</option>
+                  <option value="shipment">shipment</option>
+                  <option value="callback">callback</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="label" for="recStatus">Status</label>
+                <input id="recStatus" class="input" placeholder="pending / success / failed / dispatched / completed" value="pending" />
+              </div>
+              <div>
+                <label class="label" for="recAmount">Amount (optional)</label>
+                <input id="recAmount" type="number" step="0.01" class="input" placeholder="e.g. 1499" />
+              </div>
+            </div>
+            <div>
+              <label class="label" for="recReference">Reference ID</label>
+              <input id="recReference" class="input" placeholder="e.g. RZP-REF-9921" />
+            </div>
+            <div class="btn-row-left">
+              <button class="btn btn-primary" id="btnSaveRecord" type="button">Save record &amp; verify</button>
+            </div>
+            <div id="recordResult" class="custom-result"></div>
+          </section>
+
+          <section class="surface">
+            <div class="surface-head">
+              <h2>Live Backend Records</h2>
+              <button class="btn btn-outline btn-sm" id="btnRefreshRecords" type="button">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                    <th>Reference</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- TAB: APPROVAL QUEUE -->
+      <section class="tab-panel" id="tab-queue">
+        <div class="rule-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3l8 4v6c0 4.5-3.4 7.7-8 8-4.6-.3-8-3.5-8-8V7l8-4z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span>No customer message is ever sent automatically. Review verbatim quote, backend record, and guard-checked draft side by side.</span>
+        </div>
+        <div id="queuePendingList" class="queue-list"></div>
+        <div id="queueDecidedSection" class="decided-section hidden">
+          <h2 class="section-subhead">Completed Decisions</h2>
+          <div id="queueDecidedList" class="decided-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB: QUALITY & TRACES -->
+      <section class="tab-panel" id="tab-quality">
+        <div class="split-grid">
+          <section class="surface">
+            <div class="surface-head">
+              <h2>Claim Guard Live Check</h2>
+              <span class="pill pill-solid-black">Safety Gate</span>
+            </div>
+            <p class="surface-desc">
+              Verify any draft message against a real stored record status or explicit ground truth.
+            </p>
+            <div class="form-grid">
+              <div>
+                <label class="label" for="guardOrderInput">Order ID (from DB, optional)</label>
+                <input id="guardOrderInput" class="input" placeholder="e.g. ORD-4821" />
+              </div>
+              <div>
+                <label class="label" for="guardStatusInput">Fallback Record Status</label>
+                <select id="guardStatusInput" class="select" style="min-width:0;max-width:none;">
+                  <option value="pending">pending</option>
+                  <option value="failed">failed</option>
+                  <option value="missing">missing</option>
+                  <option value="success">success</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="label" for="guardDraftInput">Attempted draft message</label>
+              <textarea id="guardDraftInput" class="textarea" rows="3" placeholder="Paste any draft reply to verify claims…"></textarea>
+            </div>
+            <div class="btn-row-left">
+              <button class="btn btn-primary" id="btnTestGuard" type="button">Run claim guard</button>
+            </div>
+            <div id="guardResult" class="guard-result"></div>
+          </section>
+
+          <section class="surface">
+            <div class="surface-head">
+              <h2>Evaluation Suite</h2>
+              <button class="btn btn-outline btn-sm" id="btnRunEvals" type="button">Run live evals</button>
+            </div>
+            <div id="evalScoresGrid" class="eval-mini-grid"></div>
+            <div id="evalDetails" class="eval-details"></div>
+          </section>
+        </div>
+
+        <section class="surface" style="margin-top:20px;">
+          <div class="surface-head">
+            <h2>Recent Trace Spans</h2>
+            <button class="btn btn-outline btn-sm" id="btnRefreshTraces" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Trace ID</th>
+                  <th>Span</th>
+                  <th>Status</th>
+                  <th>Duration</th>
+                  <th>Attributes</th>
+                </tr>
+              </thead>
+              <tbody id="tracesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Evidence Modal ("Why?") -->
+  <div class="modal-backdrop hidden" id="evidenceModal" role="dialog" aria-modal="true" aria-labelledby="evidenceModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="evidenceModalTitle">Why? — Evidence &amp; Audit Trail</h2>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Close evidence dialog">&times;</button>
+      </div>
+      <div id="evidenceModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" role="status" aria-live="polite"></div>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Core runtime (Zero Streamlit — Starlette + Uvicorn web app)
+starlette>=0.46.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+openai>=1.40.0
+python-dotenv>=1.0.0
+
+# Testing & evals
+pytest>=8.2.0
+
+# Optional Future AGI observability & evaluation (install when using Future AGI cloud)
+# fi-instrumentation>=0.1.0
+# traceai-openai>=0.1.0
+# ai-evaluation[nli]>=1.1.0

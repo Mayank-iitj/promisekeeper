@@ -1,0 +1,29 @@
+services:
+  promise-keeper:
+    build: .
+    container_name: promise-keeper
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8000
+      - CLOCK_MODE=${CLOCK_MODE:-realtime}
+      - ENABLE_WORKER=true
+      - CHECK_INTERVAL_SECONDS=${CHECK_INTERVAL_SECONDS:-60}
+    volumes:
+      - promise_keeper_data:/app/data
+      - promise_keeper_artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  promise_keeper_data:
+  promise_keeper_artifacts:
