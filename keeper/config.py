@@ -23,6 +23,7 @@ class Settings:
     llm_api_key: str
     llm_base_url: str
     llm_model: str
+    llm_fallback_models: tuple[str, ...]
     mode: str  # "auto", "live", "demo"
     db_path: Path
     traces_path: Path
@@ -79,11 +80,22 @@ def _parse_int(raw: str, default: int, minimum: int = 1) -> int:
         return default
 
 
+def _parse_models(raw: str) -> tuple[str, ...]:
+    items = [m.strip() for m in (raw or "").split(",") if m.strip()]
+    return tuple(items)
+
+
 def get_settings() -> Settings:
     return Settings(
         llm_api_key=os.getenv("LLM_API_KEY", os.getenv("GEMINI_API_KEY", os.getenv("OPENAI_API_KEY", ""))),
         llm_base_url=os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"),
-        llm_model=os.getenv("LLM_MODEL", "gemini-3-flash-preview"),
+        llm_model=os.getenv("LLM_MODEL", "gemini-3.1-flash-lite"),
+        llm_fallback_models=_parse_models(
+            os.getenv(
+                "LLM_FALLBACK_MODELS",
+                "gemini-3.1-flash-lite-preview,gemini-flash-lite-latest,gemini-3-flash-preview",
+            )
+        ),
         mode=os.getenv("PROMISE_KEEPER_MODE", "auto"),
         db_path=_resolve_path(os.getenv("PROMISE_KEEPER_DB", ""), "data/promise_keeper.db"),
         traces_path=_resolve_path(os.getenv("PROMISE_KEEPER_TRACES", ""), "artifacts/traces.jsonl"),
