@@ -14,9 +14,15 @@ def test_clean_zero_mock_startup_and_core_flow(monkeypatch):
 
     client = TestClient(app)
 
-    # Static assets
-    assert client.get("/").status_code == 200
-    assert "Promise Keeper" in client.get("/").text
+    # Landing page (/) and live app (/app)
+    landing_resp = client.get("/")
+    assert landing_resp.status_code == 200
+    assert "Never Close a Ticket" in landing_resp.text
+    assert 'href="/app"' in landing_resp.text
+
+    app_resp = client.get("/app")
+    assert app_resp.status_code == 200
+    assert "Promise Keeper" in app_resp.text
     assert client.get("/styles.css").status_code == 200
     assert client.get("/app.js").status_code == 200
 

@@ -22,7 +22,7 @@ from typing import Any, AsyncIterator, Optional
 import uvicorn
 from starlette.applications import Starlette
 from starlette.requests import Request
-from starlette.responses import FileResponse, JSONResponse, StreamingResponse
+from starlette.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
@@ -535,12 +535,31 @@ async def api_get_traces(_: Request) -> JSONResponse:
     return JSONResponse({"traces": load_recent_traces(limit=50)})
 
 
+FAVICON_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
+    '<rect width="32" height="32" rx="6" fill="#000000"/>'
+    '<rect x="16" y="4" width="17" height="17" rx="2" transform="rotate(45 16 4)" fill="#ef233c"/>'
+    '</svg>'
+)
+
+
+async def favicon(_: Request) -> Response:
+    return Response(content=FAVICON_SVG, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=86400"})
+
+
+async def landing(_: Request) -> FileResponse:
+    return FileResponse(WEB_DIR / "landing.html", headers={"Cache-Control": "no-store"})
+
+
 async def index(_: Request) -> FileResponse:
     return FileResponse(WEB_DIR / "index.html", headers={"Cache-Control": "no-store"})
 
 
 routes = [
-    Route("/", index),
+    Route("/", landing),
+    Route("/favicon.ico", favicon),
+    Route("/app", index),
+    Route("/app/", index),
     Route("/healthz", healthz),
     Route("/readyz", readyz),
     Route("/api/events", api_events),

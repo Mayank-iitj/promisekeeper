@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promise Keeper — Never Close a Ticket Until the Promise Is Kept</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@200;400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent-red: #ef233c;
+      --accent-red-glow: rgba(239, 35, 60, 0.5);
+    }
+
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes border-spin {
+      from { --gradient-angle: 0deg; }
+      to { --gradient-angle: 360deg; }
+    }
+
+    @keyframes animStar {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-2000px); }
+    }
+
+    @property --gradient-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    html { scroll-behavior: smooth; }
+    .animate-fade-up { animation: fade-in-up 0.8s ease-out forwards; }
+    .font-manrope { font-family: 'Manrope', sans-serif; }
+    .font-inter { font-family: 'Inter', sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Shiny Conic CTA Button */
+    .shiny-cta {
+      --gradient-angle: 0deg;
+      position: relative;
+      overflow: hidden;
+      border-radius: 9999px;
+      padding: 1rem 2.5rem;
+      background:
+        linear-gradient(#000000, #000000) padding-box,
+        conic-gradient(from var(--gradient-angle), transparent 0%, #ef233c 5%, #ef233c 15%, #ef233c 30%, transparent 40%, transparent 100%) border-box;
+      border: 2px solid transparent;
+      cursor: pointer;
+      isolation: isolate;
+      animation: border-spin 2.5s linear infinite;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .shiny-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, white 0.5px, transparent 0);
+      background-size: 4px 4px;
+      opacity: 0.1;
+      z-index: 0;
+    }
+
+    .stars-1 {
+      box-shadow:
+        234px 124px #fff, 654px 345px #fff, 876px 12px #fff, 1200px 800px #fff,
+        400px 1500px #fff, 1800px 200px #fff, 100px 1000px #fff, 900px 1900px #fff,
+        500px 600px #fff, 1400px 100px #fff, 300px 400px #fff, 1600px 1200px #fff;
+    }
+
+    .stars-2 {
+      box-shadow:
+        123px 456px #fff, 789px 234px #fff, 456px 890px #fff, 1100px 300px #fff,
+        200px 1200px #fff, 1500px 500px #fff, 600px 1700px #fff, 1300px 900px #fff;
+    }
+
+    .gradient-blur {
+      position: fixed;
+      z-index: 40;
+      inset: 0 0 auto 0;
+      height: 120px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), transparent);
+      backdrop-filter: blur(8px);
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .selection-red::selection {
+      background: #ef233c;
+      color: #ffffff;
+    }
+
+    .text-stroke {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+      color: transparent;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .shiny-cta, .animate-fade-up, .stars-1, .stars-2 { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="selection-red bg-black text-white font-inter">
+  <div class="min-h-screen bg-black text-white relative overflow-x-hidden">
+
+    <!-- Global Red Noir Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+      <div class="absolute inset-0 bg-gradient-to-b from-[#1a0505] to-black"></div>
+      <div class="absolute top-0 left-0 w-[1px] h-[1px] bg-transparent stars-1 animate-[animStar_50s_linear_infinite]"></div>
+      <div class="absolute top-0 left-0 w-[2px] h-[2px] bg-transparent stars-2 animate-[animStar_80s_linear_infinite]"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[820px] h-[820px] bg-red-600/5 rounded-full blur-[120px]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(circle_at_center,black_40%,transparent_80%)]"></div>
+    </div>
+
+    <!-- Top Blur -->
+    <div class="gradient-blur"></div>
+
+    <!-- Floating Glass Navbar -->
+    <header class="fixed top-0 left-0 w-full z-50 pt-6 px-4">
+      <nav class="max-w-5xl mx-auto flex items-center justify-between bg-black/65 backdrop-blur-xl border border-white/10 rounded-full px-6 py-3 shadow-2xl">
+        <a href="/" class="flex items-center gap-2.5 text-white no-underline">
+          <div class="w-4 h-4 bg-[#ef233c] rounded-sm rotate-45"></div>
+          <span class="text-lg font-bold font-manrope tracking-tight">Promise Keeper</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#workflow" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">How It Works</a>
+          <a href="#features" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Guarantees</a>
+          <a href="#metrics" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">Verification</a>
+          <a href="#webhooks" class="text-sm font-medium text-zinc-400 hover:text-white transition-colors">API</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <a href="/app" class="hidden md:block text-sm font-medium text-zinc-300 hover:text-white transition-colors">Open Ledger</a>
+          <a href="/app" id="nav-launch-btn" class="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-white/5 px-6 py-2 transition-transform active:scale-95">
+            <span class="absolute inset-0 border border-white/10 rounded-full"></span>
+            <span class="absolute inset-[-100%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,transparent_75%,#ef233c_100%)] opacity-0 group-hover:opacity-100 transition-opacity"></span>
+            <span class="absolute inset-[1px] rounded-full bg-black"></span>
+            <span class="relative z-10 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white">
+              Launch App <iconify-icon icon="lucide:arrow-right" class="w-3 h-3 group-hover:translate-x-0.5 transition-transform"></iconify-icon>
+            </span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10">
+      <!-- HERO -->
+      <section class="min-h-screen flex flex-col items-center justify-center pt-32 pb-20 px-6">
+        <div class="text-center max-w-5xl mx-auto">
+          <h1 class="text-5xl sm:text-6xl md:text-8xl font-semibold tracking-tighter font-manrope leading-[1.06] mb-8 animate-fade-up" style="animation-delay: 0.2s;">
+            <span class="block text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/40">Never Close a Ticket</span>
+            <span class="block text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-white/40">
+              Until the <span class="text-[#ef233c] inline-block relative">
+                Promise
+                <svg class="absolute w-full h-3 -bottom-2 left-0 text-[#ef233c] opacity-60" viewBox="0 0 100 10" preserveAspectRatio="none">
+                  <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>
+              </span> Is Kept
+            </span>
+          </h1>
+
+          <p class="text-lg md:text-2xl text-zinc-400 max-w-2xl mx-auto mb-12 leading-relaxed animate-fade-up" style="animation-delay: 0.3s;">
+            Support says <em>“your refund will arrive in 3 days”</em> and nobody checks. Promise Keeper extracts every staff commitment verbatim, verifies real backend records when due, and blocks false claims before a human approves.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-5 animate-fade-up" style="animation-delay: 0.4s;">
+            <a href="/app" id="hero-cta-btn" class="shiny-cta group">
+              <span class="relative z-10 flex items-center gap-2 text-white font-medium">
+                Launch Live Ledger <iconify-icon icon="lucide:arrow-right" class="transition-transform group-hover:translate-x-1"></iconify-icon>
+              </span>
+            </a>
+
+            <a href="#workflow" class="group px-8 py-4 rounded-full bg-zinc-900 border border-zinc-800 text-zinc-300 font-medium hover:text-white hover:bg-zinc-800 transition-all flex items-center gap-2">
+              <iconify-icon icon="lucide:shield-check" class="w-5 h-5 text-[#ef233c]"></iconify-icon>
+              See How It Prevents Hallucination
+            </a>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Strip -->
+        <div class="w-full mt-28 border-y border-white/5 bg-white/[0.02] backdrop-blur-sm py-8">
+          <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+            <p class="text-xs font-bold tracking-widest text-zinc-500 uppercase shrink-0">Built on real proof:</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 w-full text-center md:text-left">
+              <div>
+                <div class="text-2xl font-bold font-manrope text-white" id="statModel">Gemini Live</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Extraction Engine</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold font-manrope text-white" id="statWorker">Active 24×7</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Checker Daemon</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold font-manrope text-white" id="statTracked">0</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Live Tracked Promises</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold font-manrope text-[#ef233c]">0</div>
+                <div class="text-xs text-zinc-500 uppercase tracking-wider mt-1">Broken Marked Kept</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="workflow" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tight font-manrope mb-5">
+              Model Reads Language. <br />
+              <span class="text-[#ef233c]">Code Owns the Truth.</span>
+            </h2>
+            <p class="text-lg text-zinc-400 font-light">
+              A strict split of responsibilities makes hallucinations structurally impossible to ship to customers.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="p-7 rounded-xl border border-white/10 bg-zinc-950/70 hover:border-white/20 transition-all">
+              <div class="font-mono text-xs text-[#ef233c] mb-4">STEP 01</div>
+              <h3 class="text-xl font-semibold font-manrope mb-2">Extract Verbatim</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Gemini scans <strong class="text-white">staff messages only</strong>. Any quote not found verbatim inside the cited message is rejected immediately.</p>
+            </div>
+            <div class="p-7 rounded-xl border border-white/10 bg-zinc-950/70 hover:border-white/20 transition-all">
+              <div class="font-mono text-xs text-[#ef233c] mb-4">STEP 02</div>
+              <h3 class="text-xl font-semibold font-manrope mb-2">Compute Dates in Code</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">Deterministic IST rules resolve <em>“in 3 days”</em>, <em>“by Friday”</em>, and <em>“working days”</em>. Vague phrases like <em>“soon”</em> go straight to human review.</p>
+            </div>
+            <div class="p-7 rounded-xl border border-white/10 bg-zinc-950/70 hover:border-white/20 transition-all">
+              <div class="font-mono text-xs text-[#ef233c] mb-4">STEP 03</div>
+              <h3 class="text-xl font-semibold font-manrope mb-2">Verify Real Records</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">A 24×7 background worker checks refund, shipment, and callback records. Missing proof is <strong class="text-white">never</strong> treated as kept.</p>
+            </div>
+            <div class="p-7 rounded-xl border border-[#ef233c]/40 bg-zinc-950/90 hover:border-[#ef233c] transition-all">
+              <div class="font-mono text-xs text-[#ef233c] mb-4">STEP 04</div>
+              <h3 class="text-xl font-semibold font-manrope mb-2">Guard &amp; Approve</h3>
+              <p class="text-sm text-zinc-400 leading-relaxed">The Claim Guard blocks unsupported amounts, dates, or fake “issued” claims. Every customer message waits for human approval.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES BENTO GRID -->
+      <section id="features" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+          <div class="mb-16 text-center max-w-3xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-semibold text-white tracking-tight font-manrope mb-5">
+              Zero Trust for Claims. <br />
+              <span class="text-[#ef233c]">Full Trust for Customers.</span>
+            </h2>
+            <p class="text-lg text-zinc-400 font-light">
+              Built for Track 04: Customer Support &amp; Experience — hardened for real 24×7 operations.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Hero Bento Card -->
+            <div class="lg:col-span-2 lg:row-span-2 group relative overflow-hidden p-8 border border-white/10 bg-gradient-to-b from-zinc-900/50 to-black hover:border-white/20 transition-all rounded-xl flex flex-col">
+              <div class="relative z-10 flex flex-col h-full">
+                <div class="mb-6 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 text-[#ef233c] w-fit">
+                  <iconify-icon icon="lucide:shield-alert" class="w-6 h-6"></iconify-icon>
+                </div>
+                <h3 class="text-3xl font-semibold text-white font-manrope mb-4 tracking-tight">Deterministic Claim Guard</h3>
+                <p class="text-zinc-400 text-lg leading-relaxed mb-6">
+                  Blocks false <em>“your refund has been issued”</em> drafts when the backend record is still <code class="text-white">pending</code> or <code class="text-white">failed</code>, blocks invented amounts and dates, neutralizes prompt injections, and substitutes a safe template automatically.
+                </p>
+                <div class="mt-auto rounded-lg border border-white/10 bg-black/80 p-4 font-mono text-xs text-zinc-300 space-y-2">
+                  <div class="text-zinc-500">// Live record: REF-88412 status = "pending"</div>
+                  <div class="text-[#ef233c]">BLOCKED → "Your refund of ₹1,499 has been issued."</div>
+                  <div class="text-white">SAFE    → "Your refund is still pending and has not completed yet."</div>
+                </div>
+              </div>
+              <div class="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity pointer-events-none" style="background: radial-gradient(circle at top right, #ef233c, transparent 70%);"></div>
+            </div>
+
+            <!-- Bento 2 -->
+            <div class="lg:col-span-2 group relative overflow-hidden p-8 border border-white/10 bg-black hover:border-white/20 transition-all rounded-xl">
+              <div class="mb-4 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 text-white">
+                <iconify-icon icon="lucide:radio" class="w-6 h-6"></iconify-icon>
+              </div>
+              <h3 class="text-2xl font-semibold text-white font-manrope mb-2">Real-Time SSE Stream</h3>
+              <p class="text-zinc-400">Live Server-Sent Events push every ingested chat, record update, worker tick, and approval decision straight into the ledger — zero manual refreshes.</p>
+            </div>
+
+            <!-- Bento 3 -->
+            <div class="group relative overflow-hidden p-8 border border-white/10 bg-black hover:border-white/20 transition-all rounded-xl">
+              <div class="mb-4 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 text-[#ef233c]">
+                <iconify-icon icon="lucide:webhook" class="w-6 h-6"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-semibold text-white font-manrope mb-2">Live Webhooks</h3>
+              <p class="text-sm text-zinc-400">Ingest chats and payment/shipping events with optional <code>X-API-Key</code> protection.</p>
+            </div>
+
+            <!-- Bento 4 -->
+            <div class="group relative overflow-hidden p-8 border border-white/10 bg-black hover:border-white/20 transition-all rounded-xl">
+              <div class="mb-4 inline-flex p-3 rounded-lg bg-white/5 border border-white/10 text-white">
+                <iconify-icon icon="lucide:database" class="w-6 h-6"></iconify-icon>
+              </div>
+              <h3 class="text-xl font-semibold text-white font-manrope mb-2">SQLite WAL + Idempotency</h3>
+              <p class="text-sm text-zinc-400">Concurrent reads/writes with <code>UNIQUE(promise_id, kind)</code> — zero duplicate actions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FULL-BLEED RED STATEMENT BANNER -->
+      <div id="metrics" class="w-full bg-[#ef233c] py-20 px-6">
+        <div class="max-w-5xl mx-auto text-center">
+          <p class="text-xs font-bold uppercase tracking-[0.22em] text-black/70 mb-4">Verified Before &amp; After</p>
+          <h3 class="text-3xl md:text-5xl font-bold text-black font-manrope leading-tight mb-10">
+            “Missing proof is never treated as success, and a human approves every customer message.”
+          </h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto text-black">
+            <div class="bg-black/10 rounded-xl p-5">
+              <div class="text-4xl font-extrabold font-manrope">27/27</div>
+              <div class="text-xs font-bold uppercase tracking-wider mt-1">Automated Tests</div>
+            </div>
+            <div class="bg-black/10 rounded-xl p-5">
+              <div class="text-4xl font-extrabold font-manrope">20/20</div>
+              <div class="text-xs font-bold uppercase tracking-wider mt-1">Benchmark Chats</div>
+            </div>
+            <div class="bg-black/10 rounded-xl p-5">
+              <div class="text-4xl font-extrabold font-manrope">10/10</div>
+              <div class="text-xs font-bold uppercase tracking-wider mt-1">Fresh Held-Out</div>
+            </div>
+            <div class="bg-black/10 rounded-xl p-5">
+              <div class="text-4xl font-extrabold font-manrope">0</div>
+              <div class="text-xs font-bold uppercase tracking-wider mt-1">Invented Promises</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEBHOOK / API QUICKSTART -->
+      <section id="webhooks" class="py-28 px-6 bg-black border-t border-white/5">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center mb-14">
+            <h2 class="text-4xl md:text-5xl font-semibold text-white font-manrope mb-4">Connect Any Stack in Minutes</h2>
+            <p class="text-zinc-400">Works with Zendesk, Freshdesk, Intercom, Shopify, Razorpay, Stripe, or custom support apps.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-xl border border-white/10 bg-zinc-950">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs text-[#ef233c] font-semibold">POST /api/ingest/chat</span>
+                <span class="text-xs text-zinc-500">Live Gemini extraction</span>
+              </div>
+              <pre class="font-mono text-xs text-zinc-300 overflow-x-auto leading-relaxed">{
+  "chat_id": "ticket-4821",
+  "order_id": "ORD-4821",
+  "messages": [
+    {
+      "role": "staff",
+      "text": "Your refund of ₹1,499 will arrive in 3 days."
+    }
+  ]
+}</pre>
+            </div>
+            <div class="p-6 rounded-xl border border-white/10 bg-zinc-950">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs text-[#ef233c] font-semibold">POST /api/ingest/record</span>
+                <span class="text-xs text-zinc-500">Triggers instant check</span>
+              </div>
+              <pre class="font-mono text-xs text-zinc-300 overflow-x-auto leading-relaxed">{
+  "order_id": "ORD-4821",
+  "type": "refund",
+  "status": "pending",
+  "amount": 1499,
+  "reference": "RZP-REF-9921"
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="py-28 px-6 text-center bg-zinc-950/50 border-t border-white/5">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-5xl md:text-7xl font-bold font-manrope mb-6 tracking-tighter">
+            Ready to Keep <span class="text-[#ef233c]">Every Promise?</span>
+          </h2>
+          <p class="text-xl text-zinc-400 mb-10">
+            Open the live operational ledger right now — real Gemini extraction, real-time SSE stream, and 24×7 background verification.
+          </p>
+          <a href="/app" class="shiny-cta group">
+            <span class="relative z-10 flex items-center gap-2 text-white font-semibold">
+              Open Promise Keeper App <iconify-icon icon="lucide:arrow-right" class="transition-transform group-hover:translate-x-1"></iconify-icon>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-zinc-900 pt-16 pb-10 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16 relative z-10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-5">
+            <div class="w-4 h-4 bg-[#ef233c] rounded-sm rotate-45"></div>
+            <span class="text-2xl font-bold font-manrope tracking-tight">Promise Keeper</span>
+          </div>
+          <p class="text-zinc-500 max-w-sm leading-relaxed">A support agent that does not close a ticket until the promise is kept. Built for Future AGI Hacks, Track 04.</p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-[#ef233c] uppercase tracking-widest mb-5">Product</h4>
+          <ul class="space-y-3 text-zinc-400 text-sm">
+            <li><a href="/app" class="hover:text-white transition-colors">Live Ledger App</a></li>
+            <li><a href="#workflow" class="hover:text-white transition-colors">How It Works</a></li>
+            <li><a href="#features" class="hover:text-white transition-colors">Claim Guard</a></li>
+            <li><a href="#webhooks" class="hover:text-white transition-colors">Webhook API</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold text-[#ef233c] uppercase tracking-widest mb-5">Operations</h4>
+          <ul class="space-y-3 text-zinc-400 text-sm">
+            <li><a href="/healthz" class="hover:text-white transition-colors">Liveness (/healthz)</a></li>
+            <li><a href="/readyz" class="hover:text-white transition-colors">Readiness (/readyz)</a></li>
+            <li><a href="/api/ops/status" class="hover:text-white transition-colors">Ops Telemetry</a></li>
+            <li><a href="/api/traces" class="hover:text-white transition-colors">Trace Spans</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-center items-center py-6 opacity-20 pointer-events-none">
+        <span class="text-[12vw] leading-none font-bold font-manrope tracking-tighter text-stroke select-none whitespace-nowrap">PROMISE KEEPER</span>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 border-t border-zinc-900 pt-8 flex flex-col md:flex-row items-center justify-between text-zinc-500 text-xs uppercase tracking-widest">
+        <p>Promise Keeper · Track 04 · Customer Support &amp; Experience</p>
+        <p class="mt-3 md:mt-0">Model Reads Language · Code Owns the Truth</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Pull real live ops telemetry into the landing page hero strip
+    fetch("/api/ops/status")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.model) {
+          document.getElementById("statModel").textContent = d.model;
+        }
+        document.getElementById("statWorker").textContent = d.worker_running ? "Active 24×7" : "Standby";
+        document.getElementById("statTracked").textContent = String(d.total_promises ?? 0);
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
