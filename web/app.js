@@ -650,6 +650,19 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
+  document.getElementById("btnLoadSample").addEventListener("click", async (e) => {
+    await withBusy(e.currentTarget, "Loading…", async () => {
+      const res = await api("/api/reset", { method: "POST", body: JSON.stringify({ seed: true }) });
+      const s = res.summary || {};
+      state.selectedChatId = null;
+      toast(`Loaded ${s.chats || 20} chats and ${s.records || 11} source records.`);
+      await Promise.all([refreshState(), loadChats()]);
+      if (state.tab === "board") await loadBoard();
+      if (state.tab === "records") await loadRecords();
+      if (state.tab === "queue") await loadQueue();
+    });
+  });
+
   document.getElementById("btnReset").addEventListener("click", async (e) => {
     await withBusy(e.currentTarget, "Clearing…", async () => {
       await api("/api/reset", { method: "POST", body: JSON.stringify({ seed: false }) });
